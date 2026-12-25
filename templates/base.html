@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eventify</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            Eventify.
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('browse.browse_events') }}">
+                Explore Events
+            </a>
+
+            {% if session.get('role') == 'organizer' %}
+
+                <a href="{{ url_for('dashboard.organizer_dashboard') }}">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('events.my_events') }}">
+                    My Events
+                </a>
+
+            {% elif session.get('role') == 'participant' %}
+
+                <a href="{{ url_for('dashboard.participant_dashboard') }}">
+                    Dashboard
+                </a>
+
+            {% elif session.get('role') == 'sponsor' %}
+
+                <a href="{{ url_for('dashboard.sponsor_dashboard') }}">
+                    Dashboard
+                </a>
+
+            {% endif %}
+
+            {% if session.get('user_id') %}
+
+                <span>Hi, {{ session.get('name') }}</span>
+
+                <a href="{{ url_for('auth.logout') }}"
+                   class="btn">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('auth.login') }}">
+                    Login
+                </a>
+
+                <a href="{{ url_for('auth.register') }}"
+                   class="btn">
+                    Get Started
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- Flash Messages -->
+    <main class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Eventify. All rights reserved.</p>
+        <p>Everything Related to Events in One Place.</p>
+    </footer>
+
+</body>
+</html>

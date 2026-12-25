@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="event-form-section">
+
+    <div class="event-form-header">
+        <span class="dashboard-tag">EVENT MANAGEMENT</span>
+        <h1>Create a New Event</h1>
+        <p>Fill in the details below to create and organize your event.</p>
+    </div>
+
+    <div class="event-form-card">
+
+        <form method="POST">
+
+            <h3 class="form-section-title">Basic Information</h3>
+
+            <div class="form-group">
+                <label for="event_name">Event Title *</label>
+                <input type="text" id="event_name"
+                       name="event_name"
+                       placeholder="Enter your event title"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Event Description</label>
+                <textarea id="description"
+                          name="description"
+                          rows="5"
+                          placeholder="Describe your event..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category *</label>
+                <input type="text" id="category"
+                       name="category"
+                       placeholder="e.g. Technology, Music, Education"
+                       required>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <h3 class="form-section-title">Location Details</h3>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="venue_name">Venue Name *</label>
+                    <input type="text" id="venue_name"
+                           name="venue_name"
+                           placeholder="Enter venue name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city"
+                           name="city"
+                           placeholder="Enter city"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-divider"></div>
+
+            <h3 class="form-section-title">Date and Time</h3>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="start_date">Start Date *</label>
+                    <input type="datetime-local"
+                           id="start_date"
+                           name="start_date"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="end_date">End Date *</label>
+                    <input type="datetime-local"
+                           id="end_date"
+                           name="end_date"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-divider"></div>
+
+            <h3 class="form-section-title">Registration Details</h3>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="total_seats">Total Seats *</label>
+                    <input type="number"
+                           id="total_seats"
+                           name="total_seats"
+                           min="1"
+                           placeholder="e.g. 100"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registration_fee">Registration Fee *</label>
+                    <input type="number"
+                           id="registration_fee"
+                           name="registration_fee"
+                           min="0"
+                           step="0.01"
+                           placeholder="e.g. 500"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-note">
+                <span>ℹ️</span>
+                Your event will be saved as a draft. You can publish it later from My Events.
+            </div>
+
+            <div class="event-form-actions">
+
+                <a href="{{ url_for('events.my_events') }}"
+                   class="btn btn-outline">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn">
+                    Save as Draft
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
