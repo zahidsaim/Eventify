@@ -1,0 +1,176 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="browse-header">
+
+    <span class="dashboard-tag">DISCOVER EXPERIENCES</span>
+
+    <h1>Explore Events</h1>
+
+    <p>Find exciting events, discover new experiences and connect with people.</p>
+
+</section>
+
+
+<!-- Search and Filter Section -->
+
+<section class="search-section">
+
+    <div class="search-heading">
+        <h2>Find Your Next Event</h2>
+        <p>Search and filter events to find exactly what you're looking for.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('browse.browse_events') }}">
+
+        <div class="search-grid">
+
+            <div class="form-group">
+                <label>Event Name</label>
+                <input type="text"
+                       name="search"
+                       value="{{ search }}"
+                       placeholder="Search events...">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text"
+                       name="category"
+                       value="{{ category }}"
+                       placeholder="e.g. Technology">
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <input type="text"
+                       name="city"
+                       value="{{ city }}"
+                       placeholder="Enter city">
+            </div>
+
+            <div class="form-group">
+                <label>From Date</label>
+                <input type="date"
+                       name="date_from"
+                       value="{{ date_from }}">
+            </div>
+
+            <div class="form-group">
+                <label>To Date</label>
+                <input type="date"
+                       name="date_to"
+                       value="{{ date_to }}">
+            </div>
+
+        </div>
+
+        <div class="search-actions">
+
+            <button type="submit" class="btn">
+                🔎 Search Events
+            </button>
+
+            <a href="{{ url_for('browse.browse_events') }}"
+               class="btn btn-outline">
+                Clear Filters
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- Available Events -->
+
+<section class="available-events-section">
+
+    <div class="available-events-heading">
+        <div>
+            <h2>Available Events</h2>
+            <p>Explore events published by our organizers.</p>
+        </div>
+    </div>
+
+
+    {% if events %}
+
+    <div class="browse-events-grid">
+
+        {% for event in events %}
+
+        <div class="browse-event-card">
+
+            <div class="browse-event-top">
+                <span class="event-category">
+                    {{ event.category }}
+                </span>
+
+                <span class="event-fee">
+                    {% if event.registration_fee == 0 %}
+                        Free
+                    {% else %}
+                        ৳{{ event.registration_fee }}
+                    {% endif %}
+                </span>
+            </div>
+
+            <h3>{{ event.event_name }}</h3>
+
+            <p class="browse-event-description">
+                {{ event.description or 'No description available.' }}
+            </p>
+
+            <div class="browse-event-info">
+
+                <p>📍 {{ event.venue_name }}, {{ event.city }}</p>
+
+                <p>📅 {{ event.start_date }}</p>
+
+                <p>🏁 Ends: {{ event.end_date }}</p>
+
+                <p>🎟️ Total Seats: {{ event.total_seats }}</p>
+
+            </div>
+
+            <div class="browse-event-footer">
+
+                <a href="{{ url_for('registrations.event_details', event_id=event.event_id) }}"
+                   class="btn browse-details-btn">
+                    View Details →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-events-found">
+
+        <div class="no-events-icon">🔎</div>
+
+        <h2>No Events Found</h2>
+
+        <p>We couldn't find any events matching your search.</p>
+
+        <a href="{{ url_for('browse.browse_events') }}"
+           class="btn">
+            View All Events
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

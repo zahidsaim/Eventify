@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card register-card">
+
+        <div class="auth-header">
+            <h1>Create Your Account</h1>
+            <p>Join Eventify and explore exciting opportunities.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Account Type</label>
+                <select id="role" name="role" required>
+                    <option value="">Select your role</option>
+                    <option value="organizer">Organizer</option>
+                    <option value="participant">Participant</option>
+                    <option value="sponsor">Sponsor</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn auth-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account?
+                <a href="{{ url_for('auth.login') }}">Login</a>
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

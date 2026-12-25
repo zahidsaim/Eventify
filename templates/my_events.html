@@ -1,0 +1,384 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="my-events-section">
+
+    <div class="my-events-header">
+
+        <div>
+            <span class="dashboard-tag">EVENT MANAGEMENT</span>
+            <h1>My Events</h1>
+            <p>Manage, update and track all the events you have created.</p>
+        </div>
+
+        <a href="{{ url_for('events.create_event') }}" class="btn">
+            + Create New Event
+        </a>
+
+    </div>
+
+
+    {% if events %}
+
+    <div class="events-list">
+
+        {% for event in events %}
+
+        <div class="my-event-card">
+
+            <div class="my-event-top">
+
+                <div>
+                    <span class="event-category">
+                        {{ event.category }}
+                    </span>
+
+                    <h2>{{ event.event_name }}</h2>
+
+                    <p class="event-location">
+                        📍 {{ event.venue_name }}, {{ event.city }}
+                    </p>
+                </div>
+
+                <span class="status-badge status-{{ event.status }}">
+                    {{ event.status | title }}
+                </span>
+
+            </div>
+
+
+            <div class="my-event-details">
+
+                <div class="event-detail">
+                    <span>START DATE</span>
+                    <strong>{{ event.start_date }}</strong>
+                </div>
+
+                <div class="event-detail">
+                    <span>END DATE</span>
+                    <strong>{{ event.end_date }}</strong>
+                </div>
+
+                <div class="event-detail">
+                    <span>TOTAL SEATS</span>
+                    <strong>{{ event.total_seats }}</strong>
+                </div>
+
+                <div class="event-detail">
+                    <span>REGISTRATION FEE</span>
+                    <strong>{{ event.registration_fee }}</strong>
+                </div>
+
+            </div>
+
+
+            <div class="my-event-actions">
+
+                {% if event.status in ['draft', 'published'] %}
+
+                <a href="{{ url_for('events.edit_event', event_id=event.event_id) }}"
+                   class="action-btn edit-btn">
+                    Edit
+                </a>
+
+                {% endif %}
+
+
+                {% if event.status == 'draft' %}
+
+                <form method="POST"
+                      action="{{ url_for('events.publish_event', event_id=event.event_id) }}">
+
+                    <button type="submit" class="action-btn publish-btn">
+                        Publish
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+
+                {% if event.status in ['draft', 'published'] %}
+
+                <form method="POST"
+                      action="{{ url_for('events.cancel_event', event_id=event.event_id) }}"
+                      onsubmit="return confirm('Are you sure you want to cancel this event?');">
+
+                    <button type="submit" class="action-btn cancel-btn">
+                        Cancel
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+
+                {% if event.status in ['draft', 'cancelled'] %}
+
+                <form method="POST"
+                      action="{{ url_for('events.delete_event', event_id=event.event_id) }}"
+                      onsubmit="return confirm('Are you sure you want to delete this event?');">
+
+                    <button type="submit" class="action-btn delete-btn">
+                        Delete
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-events">
+
+        <div class="empty-events-icon">📅</div>
+
+        <h2>No Events Yet</h2>
+
+        <p>You haven't created any events. Start by creating your first event!</p>
+
+        <a href="{{ url_for('events.create_event') }}" class="btn">
+            Create Your First Event
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
+
+
+/* =========================
+   MY EVENTS PAGE
+========================= */
+
+.my-events-section {
+    margin: 25px auto;
+}
+
+.my-events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.my-events-header h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.my-events-header p {
+    color: #77758a;
+}
+
+.events-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.my-event-card {
+    background: white;
+    padding: 27px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(30, 20, 80, 0.06);
+    transition: 0.3s;
+}
+
+.my-event-card:hover {
+    transform: translateY(-3px);
+}
+
+.my-event-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.event-category {
+    display: inline-block;
+    background: #f0ecff;
+    color: #6542d5;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.my-event-top h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.event-location {
+    color: #77758a;
+    font-size: 14px;
+}
+
+.status-badge {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-draft {
+    background: #fff4df;
+    color: #a66b00;
+}
+
+.status-published {
+    background: #e4f8ec;
+    color: #187a42;
+}
+
+.status-cancelled {
+    background: #fdeaea;
+    color: #b52d2d;
+}
+
+.status-completed {
+    background: #eeeeF5;
+    color: #55536a;
+}
+
+.my-event-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 22px 0;
+    margin-top: 20px;
+    border-top: 1px solid #eeeeF5;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+.event-detail span {
+    display: block;
+    font-size: 11px;
+    color: #88869a;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.event-detail strong {
+    font-size: 13px;
+    color: #333147;
+    overflow-wrap: anywhere;
+}
+
+.my-event-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.my-event-actions form {
+    margin: 0;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 9px 17px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.edit-btn {
+    background: #f0ecff;
+    color: #6542d5;
+}
+
+.publish-btn {
+    background: #6542d5;
+    color: white;
+}
+
+.cancel-btn {
+    background: #fff4df;
+    color: #a66b00;
+}
+
+.delete-btn {
+    background: #fdeaea;
+    color: #b52d2d;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+.empty-events {
+    text-align: center;
+    background: white;
+    padding: 65px 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(30, 20, 80, 0.06);
+}
+
+.empty-events-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.empty-events h2 {
+    margin-bottom: 10px;
+}
+
+.empty-events p {
+    color: #77758a;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 768px) {
+
+    .my-events-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .my-event-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .my-event-top {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .my-event-card {
+        padding: 20px;
+    }
+
+    .my-event-details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .my-event-actions {
+        gap: 8px;
+    }
+}

@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<section class="dashboard-welcome">
+
+    <div>
+        <span class="dashboard-tag">ORGANIZER WORKSPACE</span>
+
+        <h1>Welcome back, {{ session['name'] }}!</h1>
+
+        <p>Manage your events and bring people together.</p>
+    </div>
+
+    <a href="{{ url_for('events.create_event') }}" class="btn">
+        + Create New Event
+    </a>
+
+</section>
+
+
+<!-- Dashboard Cards -->
+<section class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">📅</div>
+        <h3>My Events</h3>
+        <p>View and manage all the events you have created.</p>
+
+        <a href="{{ url_for('events.my_events') }}" class="dashboard-link">
+            Manage Events →
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">➕</div>
+        <h3>Create Event</h3>
+        <p>Create a new event and share it with participants.</p>
+
+        <a href="{{ url_for('events.create_event') }}" class="dashboard-link">
+            Create Now →
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🔎</div>
+        <h3>Explore Events</h3>
+        <p>Browse published events on the Eventify platform.</p>
+
+        <a href="{{ url_for('browse.browse_events') }}" class="dashboard-link">
+            Explore →
+        </a>
+    </div>
+
+</section>
+
+
+<!-- Quick Actions -->
+<section class="dashboard-panel">
+
+    <h2>Quick Actions</h2>
+
+    <p>What would you like to do today?</p>
+
+    <div class="quick-actions">
+
+        <a href="{{ url_for('events.create_event') }}" class="btn">
+            Create an Event
+        </a>
+
+        <a href="{{ url_for('events.my_events') }}"
+           class="btn btn-outline">
+            View My Events
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

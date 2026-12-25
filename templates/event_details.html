@@ -1,0 +1,151 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="event-details-section">
+
+    <!-- Event Header -->
+
+    <div class="event-details-header">
+
+        <span class="dashboard-tag">EVENT DETAILS</span>
+
+        <span class="event-category">
+            {{ event.category }}
+        </span>
+
+        <h1>{{ event.event_name }}</h1>
+
+        <p class="event-description">
+            {{ event.description or 'No description available.' }}
+        </p>
+
+    </div>
+
+
+    <!-- Event Information and Registration -->
+
+    <div class="event-details-layout">
+
+        <div class="event-information-card">
+
+            <h2>Event Information</h2>
+
+            <div class="event-info-grid">
+
+                <div class="event-info-item">
+                    <span>VENUE</span>
+                    <strong>📍 {{ event.venue_name }}</strong>
+                </div>
+
+                <div class="event-info-item">
+                    <span>CITY</span>
+                    <strong>{{ event.city }}</strong>
+                </div>
+
+                <div class="event-info-item">
+                    <span>START DATE</span>
+                    <strong>{{ event.start_date }}</strong>
+                </div>
+
+                <div class="event-info-item">
+                    <span>END DATE</span>
+                    <strong>{{ event.end_date }}</strong>
+                </div>
+
+                <div class="event-info-item">
+                    <span>TOTAL SEATS</span>
+                    <strong>{{ event.total_seats }}</strong>
+                </div>
+
+                <div class="event-info-item">
+                    <span>REGISTRATION FEE</span>
+
+                    <strong>
+                        {% if event.registration_fee == 0 %}
+                            Free
+                        {% else %}
+                            ৳{{ event.registration_fee }}
+                        {% endif %}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Registration Card -->
+
+        <div class="registration-card">
+
+            <div class="registration-card-icon">🎟️</div>
+
+            <h2>Register for This Event</h2>
+
+            <p>Reserve your seats and become part of this experience.</p>
+
+            {% if session.get('role') == 'participant' %}
+
+                <form method="POST"
+                      action="{{ url_for('registrations.register_event', event_id=event.event_id) }}">
+
+                    <div class="form-group">
+
+                        <label for="number_of_seats">
+                            Number of Seats
+                        </label>
+
+                        <input type="number"
+                               id="number_of_seats"
+                               name="number_of_seats"
+                               min="1"
+                               max="{{ event.total_seats }}"
+                               value="1"
+                               required>
+
+                    </div>
+
+                    <button type="submit" class="btn registration-btn">
+                        Register Now
+                    </button>
+
+                </form>
+
+            {% elif not session.get('user_id') %}
+
+                <p class="registration-notice">
+                    Please log in as a participant to register.
+                </p>
+
+                <a href="{{ url_for('auth.login') }}"
+                   class="btn registration-btn">
+                    Login to Register
+                </a>
+
+            {% else %}
+
+                <p class="registration-notice">
+                    Only participants can register for events.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="event-back-link">
+
+        <a href="{{ url_for('browse.browse_events') }}">
+            ← Back to Explore Events
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

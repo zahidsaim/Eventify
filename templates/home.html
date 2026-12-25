@@ -1,0 +1,292 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="landing-hero">
+
+    <div class="landing-hero-content">
+
+        <div class="landing-badge">
+            ✨ YOUR EVENTS, YOUR EXPERIENCE
+        </div>
+
+        <h1>
+            Every Great Moment
+            <span>Starts With an Event.</span>
+        </h1>
+
+        <p>
+            Discover exciting experiences, find events that inspire you,
+            and bring people together. Eventify makes event discovery
+            and registration simple.
+        </p>
+
+        <div class="landing-hero-buttons">
+
+            <a href="{{ url_for('browse.browse_events') }}"
+               class="btn landing-primary-btn">
+                Explore Events <span>→</span>
+            </a>
+
+            {% if not session.get('user_id') %}
+
+                <a href="{{ url_for('auth.register') }}"
+                   class="landing-secondary-btn">
+                    Create an Account
+                </a>
+
+            {% elif session.get('role') == 'organizer' %}
+
+                <a href="{{ url_for('events.create_event') }}"
+                   class="landing-secondary-btn">
+                    + Create Event
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="landing-trust-text">
+            <span>✓</span> Discover · Register · Experience
+        </div>
+
+    </div>
+
+
+    <div class="landing-hero-visual">
+
+        <div class="hero-decoration decoration-one"></div>
+        <div class="hero-decoration decoration-two"></div>
+
+        <div class="hero-main-card">
+
+            <div class="hero-card-top">
+                <span>EVENTIFY EXPERIENCE</span>
+                <span>✦</span>
+            </div>
+
+            <div class="hero-main-emoji">🎉</div>
+
+            <h2>Make Every Event Count</h2>
+
+            <p>
+                Great experiences begin with great connections.
+            </p>
+
+            <div class="hero-card-bottom">
+                <span>DISCOVER</span>
+                <span>CONNECT</span>
+                <span>CELEBRATE</span>
+            </div>
+
+        </div>
+
+        <div class="floating-card floating-card-top">
+            <span>🎟️</span>
+            <div>
+                <strong>Easy Registration</strong>
+                <small>Reserve your seat</small>
+            </div>
+        </div>
+
+        <div class="floating-card floating-card-bottom">
+            <span>📅</span>
+            <div>
+                <strong>Find Your Event</strong>
+                <small>Explore new experiences</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="landing-features">
+
+    <div class="landing-section-heading">
+
+        <span class="landing-section-tag">EXPLORE EVENTIFY</span>
+
+        <h2>
+            Everything You Need to
+            <span>Make It Happen.</span>
+        </h2>
+
+        <p>
+            From discovering an event to managing your own,
+            Eventify brings the experience together.
+        </p>
+
+    </div>
+
+
+    <div class="landing-feature-grid">
+
+        <div class="landing-feature-card">
+
+            <div class="landing-feature-icon purple-icon">📅</div>
+
+            <h3>Event Management</h3>
+
+            <p>
+                Create, edit, publish and manage your events
+                through one convenient platform.
+            </p>
+
+        </div>
+
+
+        <div class="landing-feature-card">
+
+            <div class="landing-feature-icon blue-icon">🔎</div>
+
+            <h3>Discover Events</h3>
+
+            <p>
+                Explore published events and find experiences
+                using category, location and date filters.
+            </p>
+
+        </div>
+
+
+        <div class="landing-feature-card">
+
+            <div class="landing-feature-icon orange-icon">🎟️</div>
+
+            <h3>Online Registration</h3>
+
+            <p>
+                Choose the number of seats and register
+                for your favourite events with ease.
+            </p>
+
+        </div>
+
+
+        <div class="landing-feature-card">
+
+            <div class="landing-feature-icon green-icon">🤝</div>
+
+            <h3>Community Connections</h3>
+
+            <p>
+                Bring organizers, participants and sponsors
+                together in one event ecosystem.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+
+    <div class="landing-section-heading">
+
+        <span class="landing-section-tag">SIMPLE EXPERIENCE</span>
+
+        <h2>How Does <span>Eventify Work?</span></h2>
+
+        <p>Getting started takes just a few simple steps.</p>
+
+    </div>
+
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+
+            <div class="step-number">01</div>
+
+            <div class="step-icon">🔍</div>
+
+            <h3>Discover</h3>
+
+            <p>
+                Browse events and search for experiences
+                that match your interests.
+            </p>
+
+        </div>
+
+
+        <div class="step-connector">→</div>
+
+
+        <div class="step-card">
+
+            <div class="step-number">02</div>
+
+            <div class="step-icon">📝</div>
+
+            <h3>Register</h3>
+
+            <p>
+                Open an event, select your seats
+                and submit your registration.
+            </p>
+
+        </div>
+
+
+        <div class="step-connector">→</div>
+
+
+        <div class="step-card">
+
+            <div class="step-number">03</div>
+
+            <div class="step-icon">🎉</div>
+
+            <h3>Experience</h3>
+
+            <p>
+                Get ready to participate and
+                enjoy memorable experiences.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="landing-cta">
+
+    <div class="landing-cta-content">
+
+        <span>YOUR NEXT EXPERIENCE AWAITS</span>
+
+        <h2>
+            Don't Just Watch the Moments.
+            <br>
+            Be Part of Them.
+        </h2>
+
+        <p>
+            Explore exciting events and discover
+            something worth experiencing.
+        </p>
+
+        <a href="{{ url_for('browse.browse_events') }}"
+           class="btn landing-cta-btn">
+            Explore Events →
+        </a>
+
+    </div>
+
+    <div class="landing-cta-decoration">✦</div>
+
+</section>
+
+{% endblock %}
