@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="my-events-section">
+    <div class="my-events-header">
+        <div><span class="dashboard-tag">PARTICIPANT WORKSPACE</span><h1>My Bookings</h1><p>Track all events booked with your participant account.</p></div>
+    </div>
+    {% if bookings %}
+    <div class="events-list">
+        {% for booking in bookings %}
+        <div class="my-event-card">
+            <div class="my-event-top"><div><h2>{{ booking.event_name }}</h2></div><span class="status-badge status-{{ booking.status|lower }}">{{ booking.status|title }}</span></div>
+            <div class="my-event-details">
+                <div class="event-detail"><span>BOOKING ID</span><strong>{{ booking.booking_id }}</strong></div>
+                <div class="event-detail"><span>EVENT DATE</span><strong>{{ booking.event_date }}</strong></div>
+                <div class="event-detail"><span>BOOKING DATE</span><strong>{{ booking.booking_date }}</strong></div>
+                <div class="event-detail"><span>STATUS</span><strong>{{ booking.status|title }}</strong></div>
+            </div>
+            {% if booking.event_status|lower == 'completed' and booking.status|lower == 'confirmed' %}
+                <a href="{{ url_for('feedback.submit_feedback', event_id=booking.event_id) }}" class="btn">Leave Feedback</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-events"><h2>No Bookings Yet</h2><p>Your event bookings will appear here.</p><a href="{{ url_for('browse.browse_events') }}" class="btn">Explore Events</a></div>
+    {% endif %}
+</section>
+{% endblock %}

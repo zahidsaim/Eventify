@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="event-details-section">
+    <div class="event-details-header"><span class="dashboard-tag">SPONSORSHIP OPPORTUNITIES</span><h1>{{ event.event_name }}</h1><p class="event-description">Choose a sponsorship package for this published event.</p></div>
+    <div class="events-list">
+        {% for package in packages %}
+        <div class="my-event-card"><div class="my-event-top"><div><span class="event-category">{{ package.tier }}</span><h2>{{ package.price }}</h2></div>{% if package.slots_available == 0 %}<span class="status-badge status-cancelled">Sold out</span>{% else %}<span class="status-badge status-published">{{ package.slots_available }} slots left</span>{% endif %}</div><p>{{ package.benefits }}</p>{% if session.get('role') == 'sponsor' and package.slots_available > 0 %}<form method="POST" action="{{ url_for('sponsors.apply_sponsorship', event_id=event.event_id, package_id=package.package_id) }}"><button type="submit" class="btn">Apply</button></form>{% elif not session.get('user_id') %}<a href="{{ url_for('auth.login') }}" class="btn">Login to Apply</a>{% endif %}</div>
+        {% else %}<div class="empty-events"><h2>No Sponsorship Packages</h2><p>The organizer has not added any packages yet.</p></div>{% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -76,7 +76,16 @@
 
             <div class="my-event-actions">
 
+                {% if event.status == 'completed' %}
+                <a href="{{ url_for('feedback.event_feedback', event_id=event.event_id) }}" class="action-btn edit-btn">View Feedback</a>
+                {% endif %}
+
                 {% if event.status in ['draft', 'published'] %}
+
+                <a href="{{ url_for('events.sponsorship_packages', event_id=event.event_id) }}"
+                   class="action-btn edit-btn">
+                    Sponsorship Packages
+                </a>
 
                 <a href="{{ url_for('events.edit_event', event_id=event.event_id) }}"
                    class="action-btn edit-btn">

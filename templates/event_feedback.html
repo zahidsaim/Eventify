@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="my-events-section">
+    <div class="my-events-header"><div><span class="dashboard-tag">EVENT FEEDBACK</span><h1>{{ event.event_name }}</h1><p>Average rating: <strong>{{ '%.1f'|format(summary.average_rating|float) }}/5</strong> ({{ summary.total_feedback }} reviews)</p></div></div>
+    <div class="events-list">
+        {% for item in feedback_list %}
+        <div class="my-event-card"><div class="my-event-top"><h3>{{ item.participant_name }}</h3><span class="status-badge status-approved">{{ item.rating }}/5</span></div><p>{{ item.comment or 'No comment provided.' }}</p><small>{{ item.created_at }}</small></div>
+        {% else %}<div class="empty-events"><h2>No Feedback Yet</h2><p>Participant reviews will appear here after the event is completed.</p></div>{% endfor %}
+    </div>
+</section>
+{% endblock %}

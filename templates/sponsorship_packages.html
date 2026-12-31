@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="event-form-section">
+    <div class="event-form-header"><span class="dashboard-tag">SPONSORSHIP MANAGEMENT</span><h1>{{ event.event_name }} Packages</h1><p>Add Bronze, Silver or Gold sponsorship packages for this event.</p></div>
+    <div class="event-form-card">
+        <form method="POST">
+            <div class="form-row">
+                <div class="form-group"><label for="tier">Tier *</label><select id="tier" name="tier" required><option value="">Select tier</option><option>Bronze</option><option>Silver</option><option>Gold</option></select></div>
+                <div class="form-group"><label for="price">Price *</label><input type="number" id="price" name="price" min="0" step="0.01" required></div>
+            </div>
+            <div class="form-group"><label for="benefits">Benefits *</label><textarea id="benefits" name="benefits" rows="4" placeholder="Logo placement, booth, social media promotion" required></textarea></div>
+            <div class="form-group"><label for="slots_available">Number of Slots *</label><input type="number" id="slots_available" name="slots_available" min="1" required></div>
+            <button type="submit" class="btn">Add Package</button>
+        </form>
+    </div>
+    <div class="events-list" style="margin-top: 25px;">
+        {% for package in packages %}
+        <div class="my-event-card"><div class="my-event-top"><h2>{{ package.tier }} Package</h2>{% if package.slots_available == 0 %}<span class="status-badge status-cancelled">Sold out</span>{% endif %}</div><p>{{ package.benefits }}</p><div class="my-event-details"><div class="event-detail"><span>PRICE</span><strong>{{ package.price }}</strong></div><div class="event-detail"><span>SLOTS AVAILABLE</span><strong>{{ package.slots_available }}</strong></div></div></div>
+        {% else %}<div class="empty-events"><h2>No Packages Yet</h2></div>{% endfor %}
+    </div>
+</section>
+{% endblock %}
