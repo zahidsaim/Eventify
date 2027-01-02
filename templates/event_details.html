@@ -140,6 +140,12 @@
 
     <div class="event-back-link">
 
+        {% if session.get('role') == 'sponsor' %}
+            <a href="{{ url_for('sponsors.event_sponsorship', event_id=event.event_id) }}">
+                View Sponsorship Packages →
+            </a>
+        {% endif %}
+
         <a href="{{ url_for('browse.browse_events') }}">
             ← Back to Explore Events
         </a>

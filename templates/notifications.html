@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="my-events-section">
+    <div class="my-events-header"><div><span class="dashboard-tag">ACCOUNT</span><h1>Notifications</h1><p>System updates and feedback prompts.</p></div></div>
+    {% if notifications %}
+    <div class="events-list">
+        {% for notification in notifications %}
+        <div class="my-event-card {% if not notification.is_read %}unread-notification{% endif %}">
+            <div class="my-event-top"><div><span class="event-category">{{ notification.notification_type|title }}</span><p>{{ notification.message }}</p></div><small>{{ notification.created_at }}</small></div>
+            {% if not notification.is_read %}<form method="POST" action="{{ url_for('notifications.mark_notification_read', notification_id=notification.notification_id) }}"><button class="action-btn publish-btn" type="submit">Mark as read</button></form>{% else %}<span class="status-badge status-completed">Read</span>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}<div class="empty-events"><h2>No Notifications</h2><p>You are all caught up.</p></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="my-events-section">
+    <div class="my-events-header"><div><span class="dashboard-tag">ORGANIZER WORKSPACE</span><h1>Sponsorship Applications</h1><p>Review sponsor applications for your events.</p></div></div>
+    {% if applications %}<div class="events-list">{% for application in applications %}
+        <div class="my-event-card"><div class="my-event-top"><div><h2>{{ application.event_name }}</h2><p>{{ application.company_name }} · {{ application.tier }}</p></div><span class="status-badge status-{{ application.status|lower }}">{{ application.status }}</span></div><div class="my-event-details"><div class="event-detail"><span>PRICE</span><strong>{{ application.price }}</strong></div><div class="event-detail"><span>APPLIED</span><strong>{{ application.applied_at }}</strong></div></div>{% if application.status == 'Pending' %}<div class="my-event-actions"><form method="POST" action="{{ url_for('sponsors.review_sponsorship', sponsorship_id=application.sponsorship_id, action='approve') }}"><button class="action-btn publish-btn" type="submit">Approve</button></form><form method="POST" action="{{ url_for('sponsors.review_sponsorship', sponsorship_id=application.sponsorship_id, action='reject') }}"><button class="action-btn delete-btn" type="submit">Reject</button></form></div>{% endif %}</div>
+    {% endfor %}</div>{% else %}<div class="empty-events"><h2>No Applications</h2><p>New sponsor applications will appear here.</p></div>{% endif %}
+</section>
+{% endblock %}

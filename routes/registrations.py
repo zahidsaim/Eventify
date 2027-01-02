@@ -1,8 +1,45 @@
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from database.db import get_db_connection
+from routes.notifications import create_notification
 
 registrations = Blueprint('registrations', __name__)
+
+
+@registrations.route('/participant/bookings')
+def my_bookings():
+    if 'user_id' not in session or session.get('role') != 'participant':
+        return redirect(url_for('auth.login'))
+
+    connection = None
+    cursor = None
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT r.registration_id AS booking_id,
+                   r.event_id,
+                   e.event_name,
+                   e.start_date AS event_date,
+                   e.status AS event_status,
+                   r.created_at AS booking_date,
+                   r.registration_status AS status
+            FROM registration r
+            INNER JOIN event e ON e.event_id = r.event_id
+            WHERE r.participant_id = %s
+            ORDER BY r.created_at DESC
+        """, (session['role_id'],))
+        bookings = cursor.fetchall()
+        return render_template('my_bookings.html', bookings=bookings)
+    except Exception as e:
+        print("Fetch bookings error:", e)
+        flash('Could not load your bookings.', 'error')
+        return redirect(url_for('dashboard.participant_dashboard'))
+    finally:
+        if cursor:
+            cursor.close()
+        if connection and connection.is_connected():
+            connection.close()
 
 
 @registrations.route('/events/<int:event_id>')
@@ -137,6 +174,13 @@ def register_event(event_id):
 
         # Save changes
         connection.commit()
+
+        if registration_status == 'confirmed':
+            create_notification(
+                session['user_id'],
+                f"Your registration for event #{event_id} has been confirmed.",
+                'registration_confirmed'
+            )
 
         # Show success message
         if registration_status == 'confirmed':

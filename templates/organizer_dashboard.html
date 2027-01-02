@@ -79,4 +79,45 @@
 
 </section>
 
+<section class="dashboard-panel">
+    <h2>Analytics Overview</h2>
+    <div class="dashboard-grid">
+        <div class="dashboard-card"><h3>Total Events</h3><p class="analytics-number">{{ totals.total_events or 0 }}</p></div>
+        <div class="dashboard-card"><h3>Total Registrations</h3><p class="analytics-number">{{ totals.total_registrations or 0 }}</p></div>
+        <div class="dashboard-card"><h3>Paid Revenue</h3><p class="analytics-number">{{ totals.total_revenue or 0 }}</p></div>
+    </div>
+
+    <div class="analytics-charts">
+        <div class="dashboard-card"><canvas id="registrationChart"></canvas></div>
+        <div class="dashboard-card"><canvas id="statusChart"></canvas></div>
+    </div>
+
+    <div class="events-list analytics-table">
+        {% for item in event_statistics %}
+        <div class="my-event-card">
+            <div class="my-event-top"><h3>{{ item.event_name }}</h3><strong>{{ item.total_registrations }} registrations</strong></div>
+            <div class="my-event-details">
+                <div class="event-detail"><span>CONFIRMED</span><strong>{{ item.confirmed_count or 0 }}</strong></div>
+                <div class="event-detail"><span>PENDING</span><strong>{{ item.pending_count or 0 }}</strong></div>
+                <div class="event-detail"><span>CANCELLED</span><strong>{{ item.cancelled_count or 0 }}</strong></div>
+                <div class="event-detail"><span>REJECTED</span><strong>{{ item.rejected_count or 0 }}</strong></div>
+            </div>
+            <p>Seats booked: {{ item.total_seats_booked }} | Revenue: {{ item.revenue }}</p>
+        </div>
+        {% else %}<div class="empty-events"><h2>No event statistics yet</h2></div>{% endfor %}
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const eventLabels = {{ event_statistics | map(attribute='event_name') | list | tojson }};
+    const registrationCounts = {{ event_statistics | map(attribute='total_registrations') | list | tojson }};
+    const confirmedCounts = {{ event_statistics | map(attribute='confirmed_count') | list | tojson }};
+    const pendingCounts = {{ event_statistics | map(attribute='pending_count') | list | tojson }};
+    const cancelledCounts = {{ event_statistics | map(attribute='cancelled_count') | list | tojson }};
+    const rejectedCounts = {{ event_statistics | map(attribute='rejected_count') | list | tojson }};
+    new Chart(document.getElementById('registrationChart'), { type: 'bar', data: { labels: eventLabels, datasets: [{ label: 'Registrations', data: registrationCounts, backgroundColor: '#6542d5' }] }, options: { responsive: true, plugins: { title: { display: true, text: 'Event Popularity' } } } });
+    new Chart(document.getElementById('statusChart'), { type: 'doughnut', data: { labels: ['Confirmed', 'Pending', 'Cancelled', 'Rejected'], datasets: [{ data: [confirmedCounts.reduce((a,b) => a + (b || 0), 0), pendingCounts.reduce((a,b) => a + (b || 0), 0), cancelledCounts.reduce((a,b) => a + (b || 0), 0), rejectedCounts.reduce((a,b) => a + (b || 0), 0)], backgroundColor: ['#20a477', '#f0a500', '#d9534f', '#77758a'] }] }, options: { responsive: true, plugins: { title: { display: true, text: 'Registration Status' } } } });
+</script>
+
 {% endblock %}

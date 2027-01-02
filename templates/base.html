@@ -38,10 +38,18 @@
                     My Events
                 </a>
 
+                <a href="{{ url_for('sponsors.sponsorship_applications') }}">
+                    Sponsorships
+                </a>
+
             {% elif session.get('role') == 'participant' %}
 
                 <a href="{{ url_for('dashboard.participant_dashboard') }}">
                     Dashboard
+                </a>
+
+                <a href="{{ url_for('registrations.my_bookings') }}">
+                    My Bookings
                 </a>
 
             {% elif session.get('role') == 'sponsor' %}
@@ -55,6 +63,10 @@
             {% if session.get('user_id') %}
 
                 <span>Hi, {{ session.get('name') }}</span>
+
+                <a href="{{ url_for('notifications.notification_list') }}">
+                    Notifications
+                </a>
 
                 <a href="{{ url_for('auth.logout') }}"
                    class="btn">
